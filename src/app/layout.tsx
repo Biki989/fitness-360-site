@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { Header } from "@/components/Header";
