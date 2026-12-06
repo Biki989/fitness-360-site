@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -114,29 +114,29 @@ export default function HomePage() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0d1117]/80 via-[#0d1117]/65 to-[#0d1117]" />
         <div className="relative mx-auto grid max-w-7xl items-end gap-12 px-5 md:grid-cols-12 md:px-10">
           <div className="md:col-span-8">
-            <p className="hero-reveal font-mono-tech mb-6 flex items-center gap-3 text-xs tracking-[0.2em] text-[#38bdf8] uppercase">
-              <span className="inline-block h-2 w-2 rounded-full bg-[#ffb703]" />
+            <p className="hero-reveal font-mono-tech mb-6 flex items-center gap-3 text-xs tracking-[0.2em] text-[#D4FA38] uppercase">
+              <span className="inline-block h-2 w-2 rounded-full bg-[#D4FA38]" />
               Six Mile · VIP Road · Guwahati
             </p>
-            <h1 className="hero-reveal font-display text-[clamp(3.2rem,9vw,7.2rem)] leading-[0.86] font-black tracking-[-0.04em] text-[#ffb703] uppercase">
-              COMPLETE <span className="text-[#38bdf8]">360°</span>
+            <h1 className="hero-reveal font-display text-[clamp(3.2rem,9vw,7.2rem)] leading-[0.86] font-black tracking-[-0.04em] text-[#D4FA38] uppercase">
+              COMPLETE <span className="text-[#D4FA38]">360°</span>
               <br />
               FITNESS STATION.
             </h1>
-            <p className="hero-reveal mt-8 max-w-xl text-base leading-relaxed text-[#38bdf8] md:text-lg">
+            <p className="hero-reveal mt-8 max-w-xl text-base leading-relaxed text-[#D4FA38] md:text-lg">
               FITNESS 360 is a high-discipline training ground built for strength, hypertrophy,
               and real physical transformation—backed by heavy-duty equipment and hands-on floor coaching.
             </p>
             <div className="hero-reveal mt-10 flex flex-wrap gap-4">
               <Link
                 href="/contact"
-                className="font-mono-tech inline-flex items-center justify-center bg-[#ffb703] px-7 py-4 text-xs font-semibold tracking-[0.14em] text-[#0d1117] uppercase transition hover:bg-[#f59e0b]"
+                className="font-mono-tech inline-flex items-center justify-center bg-[#D4FA38] px-7 py-4 text-xs font-semibold tracking-[0.14em] text-[#0d1117] uppercase transition hover:bg-[#bce324]"
               >
                 Book a Free Trial
               </Link>
               <Link
                 href="/programs"
-                className="font-mono-tech inline-flex items-center justify-center border border-[#38bdf8]/60 px-7 py-4 text-xs font-semibold tracking-[0.14em] text-[#38bdf8] uppercase transition hover:border-[#38bdf8]"
+                className="font-mono-tech inline-flex items-center justify-center border border-[#D4FA38]/60 px-7 py-4 text-xs font-semibold tracking-[0.14em] text-[#D4FA38] uppercase transition hover:border-[#D4FA38]"
               >
                 Explore Training
               </Link>
