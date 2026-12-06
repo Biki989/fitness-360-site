@@ -3,145 +3,138 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Fitness 360 — Six Mile, Guwahati | Complete 360° Training</title>
-  <meta name="description" content="Fitness 360 on VIP Road, Six Mile, Guwahati. Air-conditioned strength, cardio, functional training, and personal coaching." />
+  <title>FITNESS 360 — Six Mile, Guwahati</title>
+  <meta name="description" content="Fitness 360 on VIP Road, Six Mile, Guwahati. A 360-degree fitness station for HIIT, strength & conditioning, weight training, and nutrition." />
+  <link rel="icon" href="assets/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #080d18;
-      --surface: #0f172a;
-      --surface-2: #162036;
+      --obsidian: #0d1117;
+      --charcoal: #161b22;
+      --arch: #f4f3ef;
+      --concrete: #9aa4b2;
+      --concrete-dark: #525d6d;
       --cyan: #06b6d4;
-      --lime: #84cc16;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: rgba(255, 255, 255, 0.08);
-      --sans: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+      --cyan-ink: #0e7490;
+      --line-dark: rgba(244, 243, 239, 0.14);
+      --line-light: rgba(13, 17, 23, 0.14);
+      --display: "Archivo", sans-serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: "JetBrains Mono", monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+    html { scroll-behavior: smooth; background: var(--obsidian); color: var(--arch); }
+    body { font-family: var(--sans); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 48px); }
+    .mono { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
 
-    /* Navbar */
+    /* Header */
     header {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(8, 13, 24, 0.85);
+      background: rgba(13, 17, 23, 0.9);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line-dark);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 74px; }
-    .brand { display: flex; align-items: center; gap: 12px; }
-    .brand-name { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; }
-    .brand-name span { color: var(--cyan); }
-    .brand-sub { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--lime); font-weight: 600; display: block; line-height: 1; }
-    .nav-links { display: flex; gap: 28px; font-size: 0.92rem; font-weight: 500; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+      border: 1px solid rgba(6, 182, 212, 0.55);
+    }
+    .brand-name { font-family: var(--display); font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .brand-loc { display: block; color: var(--concrete); font-size: 0.68rem; }
+    .nav-links { display: flex; gap: 32px; color: var(--concrete); }
+    .nav-links a { transition: color 0.2s; }
+    .nav-links a:hover { color: var(--arch); }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 24px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
-      transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; border: none;
+      padding: 12px 22px; font-family: var(--mono); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; border-radius: 4px;
+      transition: all 0.2s; cursor: pointer;
     }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #0284c7);
-      color: #080d18; font-weight: 700;
-      box-shadow: 0 8px 24px rgba(6, 182, 212, 0.28);
-    }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(6, 182, 212, 0.4); }
-    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
-    .btn-outline:hover { border-color: var(--cyan); }
+    .btn-cyan { background: var(--cyan); color: #080d18; border: 1px solid var(--cyan); font-weight: 700; }
+    .btn-cyan:hover { background: #22d3ee; transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--arch); border: 1px solid var(--line-dark); }
+    .btn-ghost:hover { border-color: var(--arch); }
 
     /* Hero */
     .hero {
-      padding: 96px 0 84px;
+      padding: clamp(64px, 10vw, 120px) 0;
+      border-bottom: 1px solid var(--line-dark);
       background:
-        radial-gradient(circle at 82% 22%, rgba(6, 182, 212, 0.16), transparent 45%),
-        radial-gradient(circle at 12% 78%, rgba(132, 204, 22, 0.1), transparent 40%);
-      border-bottom: 1px solid var(--border);
+        linear-gradient(to right, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; align-items: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.35);
-      color: #67e8f9; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      margin-bottom: 20px;
-    }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 48px; align-items: end; }
+    .eyebrow { color: var(--cyan); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--cyan); border-radius: 50%; display: inline-block; }
     h1 {
-      font-size: clamp(2.8rem, 5.5vw, 4.4rem);
-      font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; margin-bottom: 20px;
+      font-family: var(--display); font-weight: 900;
+      font-size: clamp(3.2rem, 8.2vw, 6.8rem);
+      line-height: 0.88; letter-spacing: -0.04em; text-transform: uppercase;
+      margin-bottom: 28px;
     }
-    h1 span {
-      background: linear-gradient(90deg, var(--cyan), var(--lime));
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    h1 span { color: var(--cyan); }
+    .hero-lead { color: var(--concrete); font-size: 1.1rem; max-width: 540px; margin-bottom: 36px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .brand-plate {
+      background: var(--charcoal); border: 1px solid var(--line-dark); border-radius: 8px;
+      padding: 28px; display: flex; flex-direction: column; gap: 20px;
     }
-    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 540px; margin-bottom: 32px; }
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; }
-    .logo-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
-      padding: 40px; text-align: center; position: relative; overflow: hidden;
+    .plate-top { display: flex; align-items: center; gap: 18px; }
+    .plate-logo {
+      width: 84px; height: 84px; border-radius: 12px; object-fit: cover;
+      border: 2px solid var(--cyan);
     }
-    .logo-card::before {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle at center, rgba(6, 182, 212, 0.12), transparent 70%);
-      pointer-events: none;
-    }
-    .stats-row {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-      margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);
-    }
-    .stat-num { font-size: 1.5rem; font-weight: 800; color: var(--lime); line-height: 1.1; }
-    .stat-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+    .plate-meta { border-top: 1px solid var(--line-dark); padding-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .plate-label { color: var(--concrete); font-size: 0.68rem; }
+    .plate-val { font-family: var(--display); font-weight: 700; font-size: 1.15rem; margin-top: 2px; }
 
     /* Sections */
-    section { padding: 80px 0; }
-    .sec-head { margin-bottom: 44px; }
-    .sec-eyebrow { color: var(--cyan); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 8px; }
-    .sec-title { font-size: clamp(2rem, 3.6vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      padding: 28px; transition: border-color 0.2s, transform 0.2s;
-    }
-    .card:hover { border-color: rgba(6, 182, 212, 0.45); transform: translateY(-4px); }
-    .card-badge {
-      display: inline-block; padding: 4px 10px; border-radius: 6px;
-      background: rgba(6, 182, 212, 0.14); color: var(--cyan);
-      font-size: 0.75rem; font-weight: 700; margin-bottom: 16px;
-    }
-    .card h3 { font-size: 1.18rem; margin-bottom: 10px; }
-    .card p { color: var(--muted); font-size: 0.94rem; }
+    .sec-light { background: var(--arch); color: var(--obsidian); padding: clamp(72px, 9vw, 112px) 0; }
+    .sec-dark { background: var(--obsidian); color: var(--arch); padding: clamp(72px, 9vw, 112px) 0; border-top: 1px solid var(--line-dark); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 48px; padding-bottom: 24px; border-bottom: 1px solid var(--line-light); }
+    .sec-dark .sec-head { border-color: var(--line-dark); }
+    .sec-title { font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 0.95; letter-spacing: -0.03em; text-transform: uppercase; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-light); border: 1px solid var(--line-light); }
+    .cell { background: var(--arch); padding: 36px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .cell-num { color: var(--cyan-ink); font-weight: 600; }
+    .cell h3 { font-family: var(--display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; margin-bottom: 10px; text-transform: uppercase; }
+    .cell p { color: var(--concrete-dark); font-size: 0.95rem; }
 
     /* Plans */
-    .plan-price { font-size: 2.3rem; font-weight: 800; margin: 12px 0; }
-    .plan-price span { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
-    .plan-list { list-style: none; margin: 18px 0 24px; display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 0.9rem; }
-    .plan-list li::before { content: "● "; color: var(--lime); font-size: 0.75rem; }
-    .card.featured { border-color: var(--cyan); background: linear-gradient(180deg, rgba(6, 182, 212, 0.08), var(--surface)); }
-
-    /* Contact */
-    .contact-box {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
-      padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+    .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .plan {
+      background: var(--charcoal); border: 1px solid var(--line-dark); border-radius: 6px;
+      padding: 32px; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .info-list { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
-    .info-item strong { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--cyan); }
-    .info-item span { color: var(--muted); font-size: 0.96rem; }
+    .plan.featured { border-color: var(--cyan); position: relative; }
+    .plan-tag { position: absolute; top: -11px; right: 20px; background: var(--cyan); color: #080d18; padding: 3px 10px; border-radius: 3px; font-weight: 700; }
+    .plan-price { font-family: var(--display); font-weight: 900; font-size: 3rem; letter-spacing: -0.03em; margin: 16px 0; }
+    .plan-price span { font-family: var(--mono); font-size: 0.75rem; color: var(--concrete); font-weight: 400; }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; color: var(--concrete); font-size: 0.92rem; }
+    .plan-list li { padding-left: 18px; position: relative; }
+    .plan-list li::before { content: "→"; position: absolute; left: 0; color: var(--cyan); }
 
-    footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    /* Visit */
+    .visit-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .kv-list { border-top: 1px solid var(--line-light); margin-top: 28px; }
+    .kv-row { display: grid; grid-template-columns: 140px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line-light); gap: 16px; }
+    .kv-k { color: var(--concrete-dark); }
+    .kv-v { font-weight: 500; }
+
+    footer { border-top: 1px solid var(--line-dark); padding: 28px 0; color: var(--concrete); }
 
     @media (max-width: 900px) {
-      .hero-grid, .grid-3, .contact-box { grid-template-columns: 1fr; }
+      .hero-grid, .grid-3, .plans-grid, .visit-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
+      .sec-head { flex-direction: column; align-items: flex-start; }
     }
   </style>
 </head>
@@ -149,22 +142,18 @@
   <header>
     <div class="container nav">
       <a href="#" class="brand">
-        <svg width="44" height="44" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fitness 360 Logo">
-          <circle cx="32" cy="32" r="28" stroke="#06B6D4" stroke-width="3.5" stroke-dasharray="140 24" stroke-linecap="round"/>
-          <circle cx="32" cy="32" r="20" stroke="#84CC16" stroke-width="2.5" stroke-dasharray="90 20" stroke-linecap="round"/>
-          <text x="32" y="37" text-anchor="middle" fill="#F8FAFC" font-family="Outfit, sans-serif" font-weight="800" font-size="16">360</text>
-        </svg>
+        <img src="assets/logo.jpg" alt="Fitness 360 Logo" class="brand-logo" />
         <div>
-          <span class="brand-name">FITNESS <span>360</span></span>
-          <span class="brand-sub">Six Mile · Guwahati</span>
+          <span class="brand-name">FITNESS 360</span>
+          <span class="mono brand-loc">Six Mile · Guwahati</span>
         </div>
       </a>
-      <nav class="nav-links">
-        <a href="#zones">Training Zones</a>
-        <a href="#plans">Membership</a>
-        <a href="#location">Location</a>
+      <nav class="nav-links mono">
+        <a href="#zones">01 / Zones</a>
+        <a href="#plans">02 / Plans</a>
+        <a href="#location">03 / Location</a>
       </nav>
-      <a href="#location" class="btn btn-primary">Book a Free Visit</a>
+      <a href="https://share.google/UOKT1IGagoR92JEu5" target="_blank" rel="noopener" class="btn btn-cyan">View on Google</a>
     </div>
   </header>
 
@@ -172,133 +161,156 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="pill">VIP Road · Six Mile, Guwahati</div>
-          <h1>COMPLETE <span>360° FITNESS</span> UNDER ONE ROOF.</h1>
-          <p>Experience a spacious, fully air-conditioned training environment at Six Mile—combining modern strength machines, cardio zones, and dedicated floor coaching.</p>
-          <div class="hero-cta">
-            <a href="#plans" class="btn btn-primary">Explore Memberships</a>
-            <a href="#zones" class="btn btn-outline">Tour Training Zones</a>
+          <div class="mono eyebrow">VIP Road · Six Mile, Guwahati</div>
+          <h1>COMPLETE <span>360°</span><br />FITNESS STATION.</h1>
+          <p class="hero-lead">A spacious, fully air-conditioned training hub at Six Mile—featuring modern strength machines, cardio decks, HIIT/HIFT, and certified nutrition guidance.</p>
+          <div class="hero-actions">
+            <a href="#plans" class="btn btn-cyan">Explore Memberships</a>
+            <a href="#location" class="btn btn-ghost">Visit Six Mile</a>
           </div>
         </div>
-        <div class="logo-card">
-          <svg width="128" height="128" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin:0 auto 16px;display:block">
-            <circle cx="32" cy="32" r="28" stroke="#06B6D4" stroke-width="3.5" stroke-dasharray="140 24" stroke-linecap="round"/>
-            <circle cx="32" cy="32" r="20" stroke="#84CC16" stroke-width="2.5" stroke-dasharray="90 20" stroke-linecap="round"/>
-            <text x="32" y="37" text-anchor="middle" fill="#F8FAFC" font-family="Outfit, sans-serif" font-weight="800" font-size="16">360</text>
-          </svg>
-          <h2 style="font-size:1.75rem;font-weight:800;letter-spacing:-0.02em;">FITNESS 360</h2>
-          <p style="color:var(--muted);font-size:0.88rem;margin-top:4px;">Strength · Cardio · Conditioning</p>
-          <div class="stats-row">
-            <div><div class="stat-num">100% AC</div><div class="stat-label">Climate</div></div>
-            <div><div class="stat-num">PRO</div><div class="stat-label">Equipment</div></div>
-            <div><div class="stat-num">6 MILE</div><div class="stat-label">VIP Road</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="zones">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-eyebrow">360° Approach</div>
-          <h2 class="sec-title">EVERYTHING YOUR BODY NEEDS</h2>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <span class="card-badge">STRENGTH ZONE</span>
-            <h3>Modern Resistance & Free Weights</h3>
-            <p>Up-to-date pin-loaded & plate-loaded machines, dumbbells, and power racks for balanced muscle development.</p>
-          </div>
-          <div class="card">
-            <span class="card-badge">CARDIO DECK</span>
-            <h3>Endurance & Heart Health</h3>
-            <p>Commercial treadmills, ellipticals, and spin bikes in a cool, air-conditioned space built for stamina.</p>
-          </div>
-          <div class="card">
-            <span class="card-badge">FLOOR COACHING</span>
-            <h3>Guided Form & Progression</h3>
-            <p>Supportive floor trainers to help beginners start safely and guide experienced lifters toward new PRs.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="plans" style="background:rgba(255,255,255,0.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-      <div class="container">
-        <div class="sec-head">
-          <div class="sec-eyebrow">Membership</div>
-          <h2 class="sec-title">FLEXIBLE TRAINING PASSES</h2>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <h3>Monthly</h3>
-            <div class="plan-price">₹1,600 <span>/ month</span></div>
-            <ul class="plan-list">
-              <li>Full AC gym & cardio access</li>
-              <li>Clean changing rooms & lockers</li>
-              <li>General floor trainer support</li>
-            </ul>
-            <a href="#location" class="btn btn-outline" style="width:100%">Select Monthly</a>
-          </div>
-          <div class="card featured">
-            <h3>Quarterly 360</h3>
-            <div class="plan-price">₹4,200 <span>/ 3 months</span></div>
-            <ul class="plan-list">
-              <li>All-access strength & cardio</li>
-              <li>Personalized workout chart</li>
-              <li>Progress & mobility check-ins</li>
-            </ul>
-            <a href="#location" class="btn btn-primary" style="width:100%">Best Value</a>
-          </div>
-          <div class="card">
-            <h3>Annual Pro</h3>
-            <div class="plan-price">₹13,500 <span>/ year</span></div>
-            <ul class="plan-list">
-              <li>12 months unlimited access</li>
-              <li>Priority personal training slots</li>
-              <li>Complimentary guest passes</li>
-            </ul>
-            <a href="#location" class="btn btn-outline" style="width:100%">Go Annual</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="location">
-      <div class="container">
-        <div class="contact-box">
-          <div>
-            <div class="sec-eyebrow">Find Us</div>
-            <h2 class="sec-title">VISIT FITNESS 360</h2>
-            <p style="color:var(--muted);margin-top:8px;">Conveniently located near Six Mile on VIP Road. Drop in during morning or evening shifts for a tour.</p>
-            <div class="info-list">
-              <div class="info-item">
-                <strong>Address</strong>
-                <span>VIP Road, Chandan Nagar, Sachal Path, Six Mile, Guwahati, Assam – 781036</span>
-              </div>
-              <div class="info-item">
-                <strong>Shifts</strong>
-                <span>Morning & Evening Sessions · Open Monday – Saturday</span>
-              </div>
-              <div class="info-item">
-                <strong>Amenities</strong>
-                <span>Fully Air-Conditioned · Changing Rooms · Restrooms</span>
-              </div>
+        <div class="brand-plate">
+          <div class="plate-top">
+            <img src="assets/logo.jpg" alt="Fitness 360 Official Logo" class="plate-logo" />
+            <div>
+              <div class="mono" style="color:var(--cyan)">OFFICIAL MARK</div>
+              <div style="font-family:var(--display);font-weight:800;font-size:1.4rem;">FITNESS 360</div>
+              <div class="mono" style="color:var(--concrete);font-size:0.7rem;">@fitness_360_sixmile</div>
             </div>
           </div>
-          <div style="text-align:center;background:var(--surface-2);padding:36px;border-radius:18px;border:1px solid var(--border);">
-            <h3 style="font-size:1.6rem;font-weight:800;margin-bottom:10px;">START YOUR 360° JOURNEY</h3>
-            <p style="color:var(--muted);font-size:0.92rem;margin-bottom:24px;">Walk in at Six Mile, VIP Road to claim your trial workout and check current offers.</p>
-            <a href="https://share.google/UOKT1IGagoR92JEu5" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Open on Google Maps</a>
+          <div class="plate-meta">
+            <div>
+              <div class="mono plate-label">CLIMATE</div>
+              <div class="plate-val">100% AC</div>
+            </div>
+            <div>
+              <div class="mono plate-label">ADMISSION</div>
+              <div class="plate-val">NO FEE</div>
+            </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zones" class="sec-light">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="mono" style="color:var(--cyan-ink);margin-bottom:8px;">01 / TRAINING ZONES</div>
+            <h2 class="sec-title">360° PERFORMANCE</h2>
+          </div>
+          <p style="max-width:360px;color:var(--concrete-dark);font-size:0.95rem;">Curated strength, conditioning, and nutrition programs under one roof on VIP Road.</p>
+        </div>
+        <div class="grid-3">
+          <div class="cell">
+            <div class="mono cell-num">01 — STRENGTH</div>
+            <div>
+              <h3>Weight & Resistance</h3>
+              <p>Latest pin-loaded & plate-loaded machines, free weights, and power racks for balanced muscle development.</p>
+            </div>
+          </div>
+          <div class="cell">
+            <div class="mono cell-num">02 — CONDITIONING</div>
+            <div>
+              <h3>HIIT, HIFT & Cardio</h3>
+              <p>Commercial treadmills, ellipticals, and high-intensity functional intervals in a cool, air-conditioned floor.</p>
+            </div>
+          </div>
+          <div class="cell">
+            <div class="mono cell-num">03 — NUTRITION</div>
+            <div>
+              <h3>Certified Diet Plans</h3>
+              <p>Structured meal and nutrition guidance by certified nutritionists to complement your training split.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans" class="sec-dark">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <div class="mono" style="color:var(--cyan);margin-bottom:8px;">02 / MEMBERSHIP</div>
+            <h2 class="sec-title">FLEXIBLE PASSES</h2>
+          </div>
+        </div>
+        <div class="plans-grid">
+          <div class="plan">
+            <div>
+              <div class="mono" style="color:var(--concrete)">MONTHLY</div>
+              <div class="plan-price">₹1,600 <span>/ MO</span></div>
+              <ul class="plan-list">
+                <li>Full AC gym & cardio access</li>
+                <li>Changing rooms & RO water</li>
+                <li>Floor trainer support</li>
+              </ul>
+            </div>
+            <a href="#location" class="btn btn-ghost" style="width:100%">Select Monthly</a>
+          </div>
+          <div class="plan featured">
+            <span class="mono plan-tag">BEST VALUE</span>
+            <div>
+              <div class="mono" style="color:var(--cyan)">QUARTERLY 360</div>
+              <div class="plan-price">₹4,200 <span>/ 3 MO</span></div>
+              <ul class="plan-list">
+                <li>All-access strength & cardio</li>
+                <li>Personalized workout chart</li>
+                <li>Progress & mobility check-ins</li>
+              </ul>
+            </div>
+            <a href="#location" class="btn btn-cyan" style="width:100%">Join Quarterly</a>
+          </div>
+          <div class="plan">
+            <div>
+              <div class="mono" style="color:var(--concrete)">ANNUAL PRO</div>
+              <div class="plan-price">₹13,500 <span>/ YR</span></div>
+              <ul class="plan-list">
+                <li>12 months unlimited access</li>
+                <li>Priority personal training slots</li>
+                <li>Complimentary guest passes</li>
+              </ul>
+            </div>
+            <a href="#location" class="btn btn-ghost" style="width:100%">Go Annual</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location" class="sec-light">
+      <div class="container visit-grid">
+        <div>
+          <div class="mono" style="color:var(--cyan-ink);margin-bottom:8px;">03 / LOCATION</div>
+          <h2 class="sec-title">VISIT FITNESS 360</h2>
+          <div class="kv-list">
+            <div class="kv-row">
+              <div class="mono kv-k">ADDRESS</div>
+              <div class="kv-v">VIP Road, Chandan Nagar, Sachal Path, Six Mile, Guwahati, Assam – 781036</div>
+            </div>
+            <div class="kv-row">
+              <div class="mono kv-k">SHIFTS</div>
+              <div class="kv-v">Morning & Evening Sessions · Monday – Saturday</div>
+            </div>
+            <div class="kv-row">
+              <div class="mono kv-k">INSTAGRAM</div>
+              <div class="kv-v">@fitness_360_sixmile</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:var(--obsidian);color:var(--arch);padding:40px;border-radius:8px;">
+          <div class="mono" style="color:var(--cyan);margin-bottom:10px;">SIX MILE · VIP ROAD</div>
+          <h3 style="font-family:var(--display);font-weight:800;font-size:2rem;line-height:1;margin-bottom:14px;">START YOUR 360° JOURNEY</h3>
+          <p style="color:var(--concrete);font-size:0.94rem;margin-bottom:24px;">Walk in at Six Mile, VIP Road to tour the floor and claim your trial session.</p>
+          <a href="https://share.google/UOKT1IGagoR92JEu5" target="_blank" rel="noopener" class="btn btn-cyan" style="width:100%">Open on Google</a>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      © 2026 Fitness 360, Six Mile, Guwahati · Demo Concept Website
+    <div class="container" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:12px;">
+      <span class="mono">© 2026 FITNESS 360 · SIX MILE, GUWAHATI</span>
+      <span class="mono">DEMO CONCEPT</span>
     </div>
   </footer>
 </body>
