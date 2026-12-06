@@ -1,15 +1,18 @@
 ﻿@import "tailwindcss";
 
 :root {
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
   --obsidian: #0d1117;
-  --charcoal: #17171b;
+  --charcoal: #161b22;
   --arch: #f4f3ef;
-  --concrete: #9e9e98;
-  --concrete-dark: #585852;
-  --vermilion: #06b6d4;
-  --vermilion-ink: #0e7490;
+  --concrete: #9aa4b2;
+  --concrete-dark: #525d6d;
+  --cyan: #06b6d4;
+  --cyan-ink: #0e7490;
   --line-dark: rgba(244, 243, 239, 0.12);
-  --line-light: rgba(14, 14, 16, 0.14);
+  --line-light: rgba(13, 17, 23, 0.14);
 }
 
 html {
@@ -20,15 +23,15 @@ html {
 
 body {
   overflow-x: hidden;
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .font-display {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display);
 }
 
 .font-mono-tech {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono);
 }
 
 @media (prefers-reduced-motion: reduce) {
